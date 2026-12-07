@@ -106,7 +106,7 @@ def devices():
     device_list = [
         {"name": "Local Computer", "ip": get_local_ip()},
         {"name": "Loopback", "ip": "127.0.0.1"},
-        {"name": "Wi-Fi Router", "ip": "192.168.1.1"},
+        {"name": "Wi-Fi Router", "ip": "192.168.0.1"},
         {"name": "Mobile Phone", "ip": "192.168.0.3"}
     ]
 
