@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Network Monitor</h1>
+        <p>Real-Time Network Monitoring System</p>
+    </header>
+
+    <main>
+
+        <div class="summary">
+            <div class="card">
+                <h3>Total Devices</h3>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Online</h3>
+                <h2 id="online">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Unreachable</h3>
+                <h2 id="offline">0</h2>
+            </div>
+        </div>
+
+        <!-- Network Device Monitoring -->
+        <section class="device-panel">
+
+            <div class="panel-header">
+                <h2>Network Devices</h2>
+                <button onclick="loadDevices()">Refresh</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device Name</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                        <th>Latency</th>
+                    </tr>
+                </thead>
+
+                <tbody id="deviceTable"></tbody>
+            </table>
+
+            <p id="lastUpdated">Waiting for data...</p>
+
+        </section>
+
+        <!-- TCP Port Monitoring -->
+        <section class="device-panel" style="margin-top: 25px;">
+
+            <div class="panel-header">
+                <h2>TCP Port Monitoring</h2>
+                <button onclick="loadPorts()">Refresh</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service Name</th>
+                        <th>IP Address</th>
+                        <th>Port</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="portTable"></tbody>
+            </table>
+
+            <p id="portUpdated">Waiting for data...</p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Network Application Project | Network Monitor
+    </footer>
+
+    <script>
+
+        let loading = false;
+        let portsLoading = false;
+
+        // Load network device information
+        async function loadDevices() {
+            if (loading) return;
+            loading = true;
+
+            try {
+                const response = await fetch('/api/devices');
+
+                if (!response.ok) {
+                    throw new Error('Server request failed');
+                }
+
+                const devices = await response.json();
+
+                const online = devices.filter(
+                    device => device.status === 'Online'
+                ).length;
+
+                document.getElementById('total').textContent =
+                    devices.length;
+
+                document.getElementById('online').textContent =
+                    online;
+
+                document.getElementById('offline').textContent =
+                    devices.length - online;
+
+                const table = document.getElementById('deviceTable');
+                table.replaceChildren();
+
+                devices.forEach(device => {
+                    const row = table.insertRow();
+
+                    row.insertCell().textContent = device.name;
+                    row.insertCell().textContent = device.ip;
+
+                    const status = row.insertCell();
+                    status.textContent = device.status;
+
+                    status.className = device.status === 'Online'
+                        ? 'online'
+                        : 'offline';
+
+                    row.insertCell().textContent = device.latency;
+                });
+
+                document.getElementById('lastUpdated').textContent =
+                    'Last updated: ' + new Date().toLocaleTimeString();
+
+            } catch (error) {
+                document.getElementById('lastUpdated').textContent =
+                    'Unable to retrieve network data.';
+            } finally {
+                loading = false;
+            }
+        }
+
+        // Load TCP port monitoring information
+        async function loadPorts() {
+            if (portsLoading) return;
+            portsLoading = true;
+
+            try {
+                const response = await fetch('/api/ports');
+
+                if (!response.ok) {
+                    throw new Error('Server request failed');
+                }
+
+                const ports = await response.json();
+
+                const table = document.getElementById('portTable');
+                table.replaceChildren();
+
+                ports.forEach(port => {
+                    const row = table.insertRow();
+
+                    row.insertCell().textContent = port.name;
+                    row.insertCell().textContent = port.ip;
+                    row.insertCell().textContent = port.port;
+
+                    const status = row.insertCell();
+                    status.textContent = port.status;
+
+                    status.className = port.status === 'Open'
+                        ? 'online'
+                        : port.status === 'Closed'
+                            ? 'offline'
+                            : 'warning';
+                });
+
+                document.getElementById('portUpdated').textContent =
+                    'Last updated: ' + new Date().toLocaleTimeString();
+
+            } catch (error) {
+                document.getElementById('portUpdated').textContent =
+                    'Unable to retrieve port data.';
+            } finally {
+                portsLoading = false;
+            }
+        }
+
+        // Load information when the page opens
+        loadDevices();
+        loadPorts();
+
+        // Automatically refresh every 5 seconds
+        setInterval(loadDevices, 5000);
+        setInterval(loadPorts, 5000);
+
+    </script>
+
+</body>
+</html>
