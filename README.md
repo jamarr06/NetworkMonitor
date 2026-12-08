@@ -7,6 +7,20 @@ Network Monitor is a web-based network monitoring application that allows users 
 
 The purpose of this project is to demonstrate computer networking concepts through a functional application that can detect network connectivity changes and monitor service availability.
 
+## Screenshots
+
+**Dashboard with all devices online**
+
+![Dashboard with all devices online](screenshots/dashboard.png)
+
+**Device detected as unreachable**
+
+![Phone shown as unreachable](screenshots/unreachable.png)
+
+**TCP port monitoring**
+
+![TCP port monitoring table](screenshots/ports.png)
+
 ## Features
 
 - Real-time network monitoring
