@@ -44,18 +44,21 @@ The purpose of this project is to demonstrate computer networking concepts throu
 ## Installation
 
 1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Install the required dependency:
+   ```
+   git clone https://github.com/jamarr06/NetowrkMonitor.git
+   ```
+3. Open the project folder in Visual Studio Code.
+4. Install the required dependency:
 
     python -m pip install -r requirements.txt
 
-4. Open app.py and update the device_list with the IP addresses of your own network devices.
+5. Open app.py and update the device_list with the IP addresses of your own network devices.
 
-5. Start the application:
+6. Start the application:
 
     python app.py
 
-6. Open the following address in your browser:
+7. Open the following address in your browser:
 
     http://127.0.0.1:5000/
 
@@ -70,6 +73,8 @@ Example:
     http://192.168.0.6:5000/
 
 The IP address may vary depending on the network.
+
+**Note:** The first time the server runs, Windows Firewall may ask whether to allow Python. Select **Private networks** and click **Allow** so other devices on the same Wi-Fi can connect.
 
 ## API Endpoints
 
